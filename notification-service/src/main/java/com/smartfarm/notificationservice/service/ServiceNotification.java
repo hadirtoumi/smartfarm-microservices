@@ -41,9 +41,11 @@ public class ServiceNotification {
             mail.setText(message);
             mailSender.send(mail);
         } catch (Exception ex) {
-            // L'échec du mail ne doit pas perdre l'alerte : on la garde avec le statut ECHEC
             n.setStatut("ECHEC");
-            System.err.println("Échec d'envoi de l'email : " + ex.getMessage());
+            // Affiche l'exception complète avec sa cause racine
+            System.err.println("Échec d'envoi de l'email : " + ex);
+            if (ex.getCause() != null)
+                System.err.println("Cause : " + ex.getCause());
         }
         return notificationRepository.save(n);
     }
