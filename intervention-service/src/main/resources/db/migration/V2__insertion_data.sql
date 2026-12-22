@@ -1,0 +1,3 @@
+INSERT INTO intervention (id, type, description, statut, date_prevue, date_creation, origine, parcelle_id) VALUES
+                                                                                                               (1, 'IRRIGATION', 'Irrigation hebdomadaire du blé', 'PLANIFIEE', '2026-12-25 07:00:00', '2026-12-20 10:00:00', 'MANUELLE', 1),
+                                                                                                               (2, 'TRAITEMENT', 'Traitement préventif des tomates', 'PLANIFIEE', '2026-12-28 08:00:00', '2026-12-20 10:05:00', 'MANUELLE', 2);
