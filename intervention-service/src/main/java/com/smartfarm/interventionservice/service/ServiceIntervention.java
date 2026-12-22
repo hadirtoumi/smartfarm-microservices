@@ -78,6 +78,12 @@ public class ServiceIntervention implements IServiceIntervention {
             type = TypeIntervention.CONTROLE;
             conseil = "Température hors plage : contrôler la parcelle";
         }
+        // Évite les doublons : une proposition identique est déjà en attente sur cette parcelle
+        if (interventionRepository.existsByParcelleIdAndTypeAndStatut(
+                e.getParcelleId(), type, StatutIntervention.PROPOSEE)) {
+            System.out.println("Intervention similaire déjà proposée : alerte ignorée");
+            return null;
+        }
         String description = conseil + " (capteur " + e.getReference() + ", valeur " + e.getValeur() + ")";
         Intervention i = new Intervention(null, type, description, StatutIntervention.PROPOSEE,
                 LocalDateTime.now().plusDays(1), LocalDateTime.now(), "ALERTE", e.getParcelleId());
